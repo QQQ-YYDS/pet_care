@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, ReactNode, useEffect, useState } from "react";
+import { FormEvent, ReactNode, useState } from "react";
 
 type Service = {
   title: string;
@@ -110,22 +110,28 @@ const prices = [
 
 const checks = ["用品一宠一换", "毛巾高温消毒", "独立等待区域", "离店护理建议"];
 
+function formatDateInput(date: Date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+function formatChineseDate(dateValue: string) {
+  const [year, month, day] = dateValue.split("-");
+
+  return `${year}年${month}月${day}日`;
+}
+
 export default function Home() {
   const today = new Date();
   const currentYear = today.getFullYear();
-  const [year, setYear] = useState(currentYear);
-  const [month, setMonth] = useState(today.getMonth() + 1);
-  const [day, setDay] = useState(today.getDate());
+  const todayValue = formatDateInput(today);
+  const maxDateValue = `${currentYear + 2}-12-31`;
+  const [visitDate, setVisitDate] = useState(todayValue);
   const [notice, setNotice] = useState("");
   const [activeSlide, setActiveSlide] = useState(0);
-
-  const years = [currentYear, currentYear + 1, currentYear + 2];
-  const daysInMonth = new Date(year, month, 0).getDate();
-  const days = Array.from({ length: daysInMonth }, (_, index) => index + 1);
-
-  useEffect(() => {
-    setDay((selectedDay) => Math.min(selectedDay, daysInMonth));
-  }, [daysInMonth]);
 
   const showSlide = (index: number) => {
     setActiveSlide((index + slides.length) % slides.length);
@@ -137,16 +143,12 @@ export default function Home() {
     const data = new FormData(form);
     const pet = data.get("pet") || "宝贝";
     const slot = data.get("slot") || "所选时段";
-    const time = `${year}年${String(month).padStart(2, "0")}月${String(day).padStart(
-      2,
-      "0",
-    )}日 ${slot}`;
+    const dateValue = String(data.get("visitDate") || visitDate);
+    const time = `${formatChineseDate(dateValue)} ${slot}`;
 
     setNotice(`${pet} 的预约已记录，前台会为你确认 ${time} 档期。`);
     form.reset();
-    setYear(currentYear);
-    setMonth(today.getMonth() + 1);
-    setDay(today.getDate());
+    setVisitDate(todayValue);
   };
 
   return (
@@ -273,49 +275,16 @@ export default function Home() {
                   <input name="phone" placeholder="用于确认预约" required type="tel" />
                 </Field>
                 <Field className="col-span-full" label="到店时间">
-                  <div className="grid grid-cols-3 gap-2 max-sm:grid-cols-1">
-                    <select
-                      name="year"
-                      value={year}
-                      onChange={(event) => setYear(Number(event.target.value))}
-                      aria-label="选择年份"
-                      required
-                    >
-                      {years.map((optionYear) => (
-                        <option key={optionYear} value={optionYear}>
-                          {optionYear}年
-                        </option>
-                      ))}
-                    </select>
-                    <select
-                      name="month"
-                      value={month}
-                      onChange={(event) => setMonth(Number(event.target.value))}
-                      aria-label="选择月份"
-                      required
-                    >
-                      {Array.from({ length: 12 }, (_, index) => index + 1).map(
-                        (optionMonth) => (
-                          <option key={optionMonth} value={optionMonth}>
-                            {optionMonth}月
-                          </option>
-                        ),
-                      )}
-                    </select>
-                    <select
-                      name="day"
-                      value={day}
-                      onChange={(event) => setDay(Number(event.target.value))}
-                      aria-label="选择日期"
-                      required
-                    >
-                      {days.map((optionDay) => (
-                        <option key={optionDay} value={optionDay}>
-                          {optionDay}日
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                  <input
+                    aria-label="选择到店日期"
+                    max={maxDateValue}
+                    min={todayValue}
+                    name="visitDate"
+                    onChange={(event) => setVisitDate(event.target.value)}
+                    required
+                    type="date"
+                    value={visitDate}
+                  />
                 </Field>
                 <Field label="时间段">
                   <select name="slot" required defaultValue="">
