@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, ReactNode, useState } from "react";
+import { FormEvent, ReactNode, useEffect, useState } from "react";
 
 type Service = {
   title: string;
@@ -16,6 +16,15 @@ type Slide = {
   description: string;
   src: string;
   alt: string;
+};
+
+type Testimonial = {
+  name: string;
+  pet: string;
+  service: string;
+  quote: string;
+  detail: string;
+  rating: string;
 };
 
 const mapUrl =
@@ -108,6 +117,57 @@ const prices = [
   },
 ];
 
+const testimonials: Testimonial[] = [
+  {
+    name: "林女士",
+    pet: "布偶猫 栗子",
+    service: "舒缓护毛",
+    quote: "第一次洗完没有炸毛，到家还能自己去喝水吃饭，状态很松弛。",
+    detail: "美容师提前问了怕吹风的位置，中间还发了护理照片，猫咪耳朵和脚底都处理得很干净。",
+    rating: "5.0",
+  },
+  {
+    name: "周先生",
+    pet: "柴犬 豆包",
+    service: "基础洗护",
+    quote: "掉毛季终于不是一抱一身毛，吹干后毛根很蓬松。",
+    detail: "之前去别处总是洗得很急，这里会先让它熟悉环境，洗完也给了换季梳毛建议。",
+    rating: "4.9",
+  },
+  {
+    name: "陈女士",
+    pet: "比熊 奶盖",
+    service: "洗剪造型",
+    quote: "造型没有剪成模板脸，保留了它原本圆圆的表情。",
+    detail: "修剪前会拿照片沟通长度，眼周和嘴边都很清爽，第二天拍照也还是好看的。",
+    rating: "5.0",
+  },
+  {
+    name: "王女士",
+    pet: "金毛 Mango",
+    service: "深层护毛",
+    quote: "大狗洗护最怕敷衍，这次爪垫、耳朵和尾巴都照顾到了。",
+    detail: "美容师两个人配合，烘干过程有分段休息，离店时还把皮肤泛红的位置标出来提醒观察。",
+    rating: "4.9",
+  },
+  {
+    name: "许先生",
+    pet: "英短 小铁",
+    service: "敏感护理",
+    quote: "小铁胆子小，但这次没有一路缩在航空箱里。",
+    detail: "低噪烘干和独立休息格很有用，前台也没有催流程，整个体验比较安心。",
+    rating: "5.0",
+  },
+  {
+    name: "赵女士",
+    pet: "贵宾 咖啡",
+    service: "洗剪造型",
+    quote: "脚型修得特别利落，走路不打滑，身上的毛也没有剪塌。",
+    detail: "会根据它的毛量调整长度，不是一刀切，护理记录里写得很细，下次沟通省心很多。",
+    rating: "4.9",
+  },
+];
+
 const checks = ["用品一宠一换", "毛巾高温消毒", "独立等待区域", "离店护理建议"];
 
 function formatDateInput(date: Date) {
@@ -132,10 +192,23 @@ export default function Home() {
   const [visitDate, setVisitDate] = useState(todayValue);
   const [notice, setNotice] = useState("");
   const [activeSlide, setActiveSlide] = useState(0);
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
 
   const showSlide = (index: number) => {
     setActiveSlide((index + slides.length) % slides.length);
   };
+
+  const showTestimonial = (index: number) => {
+    setActiveTestimonial((index + testimonials.length) % testimonials.length);
+  };
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveTestimonial((current) => (current + 1) % testimonials.length);
+    }, 4600);
+
+    return () => window.clearInterval(timer);
+  }, []);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -172,6 +245,7 @@ export default function Home() {
             ["服务", "#services"],
             ["环境", "#interior"],
             ["价目", "#pricing"],
+            ["评价", "#testimonials"],
             ["护理标准", "#team"],
             ["到店", "#visit"],
           ].map(([label, href]) => (
@@ -464,6 +538,95 @@ export default function Home() {
                 </ul>
               </article>
             ))}
+          </div>
+        </Section>
+
+        <Section id="testimonials" background="bg-white">
+          <SectionTitle
+            title="主人们的真实反馈"
+            description="从怕水的小猫到毛量很大的大狗，每次评价都帮我们把护理流程调得更细一点。"
+          />
+          <div className="mx-auto grid w-[min(1100px,100%)] grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] gap-[18px] max-lg:grid-cols-1">
+            <div className="rounded-lg bg-ink p-[clamp(24px,4vw,38px)] text-white">
+              <span className="mb-4 inline-flex rounded-full bg-white/10 px-3 py-1 text-sm font-extrabold text-[#d9f1e9]">
+                近 30 天复购反馈
+              </span>
+              <div className="grid grid-cols-2 gap-3 max-sm:grid-cols-1">
+                {[
+                  ["98%", "主人愿意推荐"],
+                  ["4.9", "平均服务评分"],
+                  ["36h", "护理后回访窗口"],
+                  ["1v1", "单宠护理记录"],
+                ].map(([value, label]) => (
+                  <div className="border border-white/15 bg-white/10 p-4" key={label}>
+                    <strong className="block text-[34px] leading-none text-white">{value}</strong>
+                    <span className="mt-2 block text-sm text-white/68">{label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative overflow-hidden rounded-lg border border-line bg-paper p-[clamp(20px,3vw,30px)] shadow-[0_12px_34px_rgba(31,41,51,0.06)]">
+              <div
+                className="flex transition-transform duration-700 ease-out"
+                style={{ transform: `translateX(-${activeTestimonial * 100}%)` }}
+                aria-live="polite"
+              >
+                {testimonials.map((testimonial) => (
+                  <article className="min-h-[300px] flex-[0_0_100%] pr-1" key={`${testimonial.name}-${testimonial.pet}`}>
+                    <div className="mb-5 flex items-start justify-between gap-4">
+                      <div>
+                        <span className="mb-2 inline-flex rounded-full bg-[#dff2eb] px-2.5 py-1 text-[13px] font-extrabold text-mint-dark">
+                          {testimonial.service}
+                        </span>
+                        <h3 className="m-0 text-[clamp(24px,3vw,36px)] font-extrabold leading-[1.16]">
+                          “{testimonial.quote}”
+                        </h3>
+                      </div>
+                      <div className="grid h-[64px] w-[64px] flex-none place-items-center rounded-lg bg-sun text-center font-black text-[#5b4120]">
+                        {testimonial.rating}
+                      </div>
+                    </div>
+                    <p className="m-0 max-w-[720px] text-[17px] leading-8 text-[#475467]">
+                      {testimonial.detail}
+                    </p>
+                    <div className="mt-7 flex items-center gap-3 border-t border-line pt-5">
+                      <span className="grid h-12 w-12 place-items-center rounded-full bg-mint text-lg font-black text-white">
+                        {testimonial.name.slice(0, 1)}
+                      </span>
+                      <div>
+                        <strong className="block text-ink">{testimonial.name}</strong>
+                        <span className="text-sm text-muted">{testimonial.pet}</span>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              <div className="mt-6 flex items-center justify-between gap-4 max-sm:grid">
+                <div className="flex gap-2" aria-label="切换客户评价">
+                  {testimonials.map((testimonial, index) => (
+                    <button
+                      className={`h-2.5 rounded-full border-0 p-0 transition-all ${
+                        index === activeTestimonial ? "w-9 bg-mint" : "w-2.5 bg-mint/25"
+                      }`}
+                      key={`${testimonial.name}-dot`}
+                      type="button"
+                      aria-label={`查看${testimonial.name}的评价`}
+                      onClick={() => showTestimonial(index)}
+                    />
+                  ))}
+                </div>
+                <div className="flex gap-2.5">
+                  <CarouselButton label="上一条评价" onClick={() => showTestimonial(activeTestimonial - 1)}>
+                    <path d="m15 18-6-6 6-6" />
+                  </CarouselButton>
+                  <CarouselButton label="下一条评价" onClick={() => showTestimonial(activeTestimonial + 1)}>
+                    <path d="m9 18 6-6-6-6" />
+                  </CarouselButton>
+                </div>
+              </div>
+            </div>
           </div>
         </Section>
 
