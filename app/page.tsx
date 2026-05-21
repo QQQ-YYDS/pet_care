@@ -661,8 +661,8 @@ export default function Home() {
         </Section>
 
         <Section id="visit">
-          <div className="mx-auto grid w-[min(1100px,100%)] grid-cols-[minmax(0,1fr)_minmax(320px,430px)] gap-[22px] rounded-lg bg-ink p-[clamp(28px,4vw,42px)] text-white max-lg:grid-cols-1">
-            <div>
+          <div className="mx-auto grid w-[min(1180px,100%)] grid-cols-[minmax(260px,360px)_minmax(0,1fr)] gap-[clamp(20px,3vw,34px)] rounded-lg bg-ink p-[clamp(22px,3vw,38px)] text-white max-lg:grid-cols-1">
+            <div className="flex flex-col justify-center">
               <h2 className="m-0 text-[clamp(26px,3vw,42px)] font-extrabold leading-[1.15]">
                 到店信息
               </h2>
@@ -674,15 +674,16 @@ export default function Home() {
                   ["地址", "上海市闵行区东川路666号"],
                   ["营业", "周一至周日 10:00 - 20:00"],
                   ["电话", "021-6688-0927"],
+                  ["联系人", "李先生"],
                 ].map(([label, value]) => (
-                  <div className="flex items-start gap-3 text-white/90" key={label}>
+                  <div className="grid grid-cols-[44px_minmax(0,1fr)] items-start gap-3 text-white/90" key={label}>
                     <strong className="block text-white">{label}</strong>
                     <span>{value}</span>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="relative min-h-[330px] overflow-hidden rounded-lg bg-[#f8efe1] text-ink shadow-[inset_0_0_0_1px_rgba(255,255,255,0.42)] max-sm:min-h-[280px]" aria-label="上海市闵行区东川路666号真实地图">
+            <div className="relative min-h-[420px] overflow-hidden rounded-lg bg-[#f8efe1] text-ink shadow-[inset_0_0_0_1px_rgba(255,255,255,0.42)] max-lg:min-h-[360px] max-sm:min-h-[300px]" aria-label="上海市闵行区东川路666号真实地图">
               <iframe
                 className="absolute inset-0 h-full w-full border-0"
                 title="上海市闵行区东川路666号真实地图"
@@ -690,7 +691,7 @@ export default function Home() {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
-              <div className="absolute bottom-[18px] left-[18px] right-[18px] z-[2] rounded-lg border border-mint-dark/15 bg-white/90 p-4 shadow-[0_14px_34px_rgba(31,41,51,0.16)] backdrop-blur-xl">
+              <div className="absolute bottom-4 left-4 z-[2] max-w-[min(330px,calc(100%-32px))] rounded-lg border border-mint-dark/15 bg-white/90 p-3.5 shadow-[0_14px_34px_rgba(31,41,51,0.16)] backdrop-blur-xl">
                 <strong className="mb-1 block text-[17px] text-mint-dark">真实地图定位</strong>
                 <p className="mb-3 mt-0 text-sm text-[#475467]">上海市闵行区东川路666号</p>
                 <div className="flex flex-wrap gap-2">
